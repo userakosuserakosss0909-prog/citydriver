@@ -1373,6 +1373,13 @@ async function boot() {
       }
       // (the first fare from standby: the shift begins with it)
       if (event.first) startRun('taxi');
+      if (event.kind === 'pickup') {
+  dialogues.pickup();
+}
+
+if (event.kind === 'dropoff' || event.kind === 'paid') {
+  dialogues.dropoff();
+}
       if (event.kind === 'goal') {
         // A goal usually completes on a payout, whose toast lands first.
         renderGoals(); setTimeout(() => { if (taxi.running && !game.paused) { toast(event.text, 'goal'); audio.cue('goal'); } }, 1500);
