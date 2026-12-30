@@ -1,3 +1,4 @@
+
 export class GreekDialogues {
   constructor() {
     this.enabled = 'speechSynthesis' in window;
@@ -6,8 +7,6 @@ export class GreekDialogues {
 
   speak(text, pitch = 1) {
     if (!this.enabled || document.hidden) return;
-
-    speechSynthesis.cancel();
 
     const message = new SpeechSynthesisUtterance(text);
     message.lang = 'el-GR';
@@ -21,7 +20,7 @@ export class GreekDialogues {
     const lines = [
       'Καλησπέρα σας! Ευχαριστώ που ήρθατε.',
       'Γεια σας! Πάμε στον προορισμό μας;',
-      'Καλησπέρα! Ελπίζω να μην έχει πολλή κίνηση.'
+      'Ευχαριστώ, τσογλάνι! Πάμε εκεί που θέλω!'
     ];
 
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
@@ -32,7 +31,8 @@ export class GreekDialogues {
       'Πολύ ωραία πόλη η Αθήνα!',
       'Έχει αρκετή κίνηση σήμερα!',
       'Μήπως μπορούμε να αποφύγουμε την κίνηση;',
-      'Παρακαλώ, στρίψτε στο επόμενο στενό.'
+      'Παρακαλώ, στρίψτε στο επόμενο στενό.',
+      'Τσογλάνι, μη τρέχεις τόσο! Γαμώτο, θα σκοτωθούμε!'
     ];
 
     this.speak(lines[Math.floor(Math.random() * lines.length)], 1.1);
