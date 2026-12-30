@@ -11,7 +11,7 @@ import './taxi.css';
 import './city-theme.css';
 import './hud.css';
 import './demolition.css';
-import './update-notice.css':
+import './update-notice.css';
 import { fleetMoney, UNSAVED } from './chooser-model.js';
 import { menuControls, menuModel, cycleChoice } from './menu-model.js';
 import { bindMenuControls, renderMenuControls } from './menu-dom.js';
