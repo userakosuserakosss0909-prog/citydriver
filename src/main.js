@@ -47,6 +47,7 @@ import { Pigeons } from './world/city-pigeons.js';
 import { setupCityMap } from './city-map-dialog.js';
 import { DistrictCard } from './district-card.js';
 import { TaxiRun } from './taxi-run.js';
+import { GreekDialogues } from './greek-dialogues.js';
 import { FLEET_KEY } from './taxi-fleet.js';
 import { CAREER_KEY } from './taxi-career.js';
 import { goalProgress } from './taxi-goals.js';
