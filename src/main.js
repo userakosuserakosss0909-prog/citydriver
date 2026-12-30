@@ -323,19 +323,27 @@ async function boot() {
       if (game.started && game.mode !== 'free') return;
       toast(`${text} · +$${pay}`); audio.cue('discovery');
     }, () => vehicle);
-    const taxi = new TaxiRun(storage), taxiView = new TaxiView(scene, storage); cityGuide.taxi = taxi; cityGuide.routeGuide = taxiView.guide;
-    // Only a car the player owns comes out of the garage (anything else is a test drive)
-    if (!taxi.fleet.owned.has(game.carId)) game.carId = freeCarId = STARTING_CAR;
-    // Free drive's stunt chain (see stunt-chain.js)
-    const stunts = new StuntChain();
-    // Everything the player earns, wherever: the fleet balance that buys cabs,
-    // and the career's earnings that set the driver's rank
-    function earn(amount) {
-      if (!(amount > 0)) return;
-      taxi.fleet.credit(amount);
-      const promotion = taxi.career.earn(amount);
-      if (promotion) promoted(promotion.text);
-    }
+const taxi = new TaxiRun(storage), taxiView = new TaxiView(scene, storage);
+cityGuide.taxi = taxi;
+cityGuide.routeGuide = taxiView.guide;
+
+// Greek passenger voices
+const dialogues = new GreekDialogues();
+
+// Only a car the player owns comes out of the garage (anything else is a test drive)
+if (!taxi.fleet.owned.has(game.carId)) game.carId = freeCarId = STARTING_CAR;
+
+// Free drive's stunt chain (see stunt-chain.js)
+const stunts = new StuntChain();
+
+// Everything the player earns, wherever: the fleet balance that buys cabs,
+// and the career's earnings that set the driver's rank
+function earn(amount) {
+  if (!(amount > 0)) return;
+  taxi.fleet.credit(amount);
+  const promotion = taxi.career.earn(amount);
+  if (promotion) promoted(promotion.text);
+}
     // A new rank is said once there is a moment for it: after whatever else has
     // just been said, and not behind a menu (a run's results say it themselves)
     let promotionNews = null;
