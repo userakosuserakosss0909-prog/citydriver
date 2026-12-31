@@ -48,7 +48,7 @@ export class GreekDialogues {
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
   }
 
- 
+
   ouch() {
     const lines = [
       'Αουτς! Πρόσεχε!',
