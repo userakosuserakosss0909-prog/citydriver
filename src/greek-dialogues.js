@@ -48,3 +48,12 @@ export class GreekDialogues {
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
   }
 }
+  ouch() {
+    const now = Date.now();
+
+    // Να μην επαναλαμβάνεται συνεχώς η φωνή
+    if (now - this.lastTalk < 1800) return;
+
+    this.lastTalk = now;
+    this.speak('Αουτς! Πρόσεχε!');
+  }
