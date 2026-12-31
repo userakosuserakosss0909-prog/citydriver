@@ -1,8 +1,8 @@
-
 export class GreekDialogues {
   constructor() {
     this.enabled = 'speechSynthesis' in window;
     this.lastTalk = 0;
+    this.lastLines = {};
   }
 
   speak(text, pitch = 1) {
@@ -16,14 +16,30 @@ export class GreekDialogues {
     speechSynthesis.speak(message);
   }
 
+  randomLine(group, lines, pitch = 1) {
+    let choices = lines.filter(line => line !== this.lastLines[group]);
+
+    if (choices.length === 0) choices = lines;
+
+    const line = choices[Math.floor(Math.random() * choices.length)];
+
+    this.lastLines[group] = line;
+    this.speak(line, pitch);
+  }
+
   pickup() {
     const lines = [
       'Γεια σου τσογλάνε!',
       'Άντε, πού ήσουν τόση ώρα;',
-      'Αντε ρε μαλακα περιμενω τοσες ωρες'
+      'Αντε ρε μαλακα περιμενω τοσες ωρες',
+      'Καλησπέρα! Ξέρεις τον δρόμο;',
+      'Πάμε στο κέντρο, βιάζομαι μαλακα αλί!',
+      'Ελπίζω να μην έχει κίνηση σήμερα γιατι αλλιως θα τα σπασω ολα!',
+      'Άνοιξε την πόρτα, έφτασα μαλακα!',
+      'Πάμε τσογλανη, έχω αργήσει!'
     ];
 
-    this.speak(lines[Math.floor(Math.random() * lines.length)]);
+    this.randomLine('pickup', lines);
   }
 
   driving() {
@@ -31,11 +47,16 @@ export class GreekDialogues {
       'Για τον πουτσο η αθηνα',
       'Έχει αρκετή κίνηση σήμερα!',
       'Μήπως μπορούμε να αποφύγουμε την κίνηση;',
-      'Παρακαλώ, στρίψτε στο επόμενο στενό.',
-      'Μη τρέχεις τόσο!'
+      'στρίψτε στο επόμενο στενό και γρηγορα.',
+      'Μη τρέχεις τόσο ρε μαλακα θα μας σκοτωσεις!',
+      'Πόση ώρα έχουμε ακόμα οδηγε;',
+      'Νομίζω ότι χάσαμε τον δρόμο αχρηστε οδηγε , μην σου καψω το σπιτι!',
+      'Άντε λίγο πιο γρήγορα , πατα γκαζι μωρη αναπηρη!',
+      'Πρόσεχε τα φανάρια ρε ακαταληλε!',
+      'Σκατα οδηγείς σήμερα!'
     ];
 
-    this.speak(lines[Math.floor(Math.random() * lines.length)], 1.1);
+    this.randomLine('driving', lines, 1.1);
   }
 
   dropoff() {
@@ -43,13 +64,23 @@ export class GreekDialogues {
       'Νασε καλα γαμω την αλβανια σου',
       'Παραλιγο να με σκοτωσεις αχρηστε!',
       'αι στοδιαολο δεν ξανα μπαινω στο ταξι σου , αλβαναρα'
+      'χαλια η διαδρομή, δεν θα ξανα μπω σε ταξι!',
+      'Την επόμενη φορά θα πάρω λεωφορείο αντε στοδιαολο!',
+      'Να είσαι καλά, γεια σου!',
+      'Πολύ καλή δουλειά οδηγέ , πανε καψε το αμαξι!',
+      'Αυτή ήταν περιπέτεια , παραλιγο να πεθανω!'
     ];
 
-    this.speak(lines[Math.floor(Math.random() * lines.length)]);
+    this.randomLine('dropoff', lines);
   }
 
-
   ouch() {
+    const now = Date.now();
+
+    if (now - this.lastTalk < 1800) return;
+
+    this.lastTalk = now;
+
     const lines = [
       'Αουτς! Γαμω το σπιτι σου',
       'Ρε! Κοίτα πού πας ρε ανηκανε!',
@@ -61,7 +92,6 @@ export class GreekDialogues {
       'Σιγά! Θα μας τρελάνεις γαμω!'
     ];
 
-    const line = lines[Math.floor(Math.random() * lines.length)];
-    this.speak(line);
+    this.randomLine('ouch', lines);
   }
 }
