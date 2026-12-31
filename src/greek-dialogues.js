@@ -48,12 +48,20 @@ export class GreekDialogues {
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
   }
 
+ 
   ouch() {
-    const now = Date.now();
+    const lines = [
+      'Αουτς! Πρόσεχε!',
+      'Εεε! Κοίτα πού πας!',
+      'Ωχ! Με τρόμαξες!',
+      'Πρόσεχε λίγο ρε φίλε!',
+      'Τι κάνεις εκεί;',
+      'Έι! Είμαι κι εγώ εδώ!',
+      'Πω πω! Δεν κοιτάς μπροστά;',
+      'Σιγά! Θα μας τρελάνεις!'
+    ];
 
-    if (now - this.lastTalk < 1800) return;
-
-    this.lastTalk = now;
-    this.speak('Αουτς! Πρόσεχε!');
+    const line = lines[Math.floor(Math.random() * lines.length)];
+    this.speak(line);
   }
-}
+
