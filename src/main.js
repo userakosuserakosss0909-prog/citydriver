@@ -373,11 +373,16 @@ function earn(amount) {
     // city's named jumps have been taken (see jump-book.js)
     const jumpBook = new JumpBook(storage); cityGuide.jumps = jumpBook; cityGuide.refreshJumps();
     traffic.onDamage = (car, closing) => wrecking() ? demolition.damageCar(car, closing) : freeStunts() ? stunts.damaged(car, closing) : 0;
-    pedestrianContacts.onKnock = (by, at, kind) => {
-      if (by === 'traffic') return;
-      if (demolition.running) demolition.pedestrian(at, by, kind);
-      else if (freeStunts() && by === 'player') stunts.pedestrian();
-    };
+pedestrianContacts.onKnock = (by, at, kind) => {
+  if (by === 'traffic') return;
+
+  if (by === 'player') {
+    dialogues.ouch();
+  }
+
+  if (demolition.running) demolition.pedestrian(at, by, kind);
+  else if (freeStunts() && by === 'player') stunts.pedestrian();
+};
     // The street map marks what the open contracts ask for where the city
     // has few of them (trees and lamps are on every street): bus shelters,
     // traffic lights, parked cars and traffic. A fresh list twice a second.
