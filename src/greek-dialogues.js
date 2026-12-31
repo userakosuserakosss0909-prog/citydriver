@@ -64,4 +64,4 @@ export class GreekDialogues {
     const line = lines[Math.floor(Math.random() * lines.length)];
     this.speak(line);
   }
-
+}
