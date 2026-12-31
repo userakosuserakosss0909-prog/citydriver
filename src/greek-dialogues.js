@@ -18,9 +18,9 @@ export class GreekDialogues {
 
   pickup() {
     const lines = [
-      'Γεια σου τσογλανε μαλακα',
-      'Αντε ρε μαλακα γαμω την αλβανια σου που ησουν;',
-      'Ευχαριστώ, τσογλάνι! Πάμε εκεί που θέλω!'
+      'Γεια σου τσογλάνε!',
+      'Άντε, πού ήσουν τόση ώρα;',
+      'Ευχαριστώ! Πάμε εκεί που θέλω!'
     ];
 
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
@@ -32,7 +32,7 @@ export class GreekDialogues {
       'Έχει αρκετή κίνηση σήμερα!',
       'Μήπως μπορούμε να αποφύγουμε την κίνηση;',
       'Παρακαλώ, στρίψτε στο επόμενο στενό.',
-      'Τσογλάνε μαλακα μην τρεχεις γαμω την αλβανια σου!'
+      'Μη τρέχεις τόσο!'
     ];
 
     this.speak(lines[Math.floor(Math.random() * lines.length)], 1.1);
@@ -40,20 +40,20 @@ export class GreekDialogues {
 
   dropoff() {
     const lines = [
-      'Εδώ είμαστε τσογλανι! Ευχαριστώ πολύ!',
-      'Τέλεια! Καλή συνέχεια μπασταρδε!',
-      'Γαμω την αλαβανια σου φευγω!'
+      'Εδώ είμαστε! Ευχαριστώ πολύ!',
+      'Τέλεια! Καλή συνέχεια!',
+      'Ευχαριστώ για τη διαδρομή!'
     ];
 
     this.speak(lines[Math.floor(Math.random() * lines.length)]);
   }
-}
+
   ouch() {
     const now = Date.now();
 
-    // Να μην επαναλαμβάνεται συνεχώς η φωνή
     if (now - this.lastTalk < 1800) return;
 
     this.lastTalk = now;
     this.speak('Αουτς! Πρόσεχε!');
   }
+}
