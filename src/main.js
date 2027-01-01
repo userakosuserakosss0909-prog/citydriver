@@ -330,8 +330,6 @@ cityGuide.routeGuide = taxiView.guide;
 
 // Greek passenger voices
 const dialogues = new GreekDialogues();
-    // Greek passenger voices
-const dialogues = new GreekDialogues();
 
 // Multiplayer connection
 const socket = io('https://citydriver-multiplayer.onrender.com');
