@@ -1,4 +1,5 @@
 import './style.css';
+import { io } from 'socket.io-client';
 import './journey.css';
 import './ui.css';
 import './layout.css';
