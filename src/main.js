@@ -330,6 +330,19 @@ cityGuide.routeGuide = taxiView.guide;
 
 // Greek passenger voices
 const dialogues = new GreekDialogues();
+    // Greek passenger voices
+const dialogues = new GreekDialogues();
+
+// Multiplayer connection
+const socket = io('https://citydriver-multiplayer.onrender.com');
+
+socket.on('connect', () => {
+  console.log('Connected to multiplayer:', socket.id);
+});
+
+socket.on('disconnect', () => {
+  console.log('Disconnected from multiplayer');
+});
 
 // Only a car the player owns comes out of the garage (anything else is a test drive)
 if (!taxi.fleet.owned.has(game.carId)) game.carId = freeCarId = STARTING_CAR;
