@@ -333,6 +333,23 @@ const dialogues = new GreekDialogues();
 
 // Multiplayer connection
 const socket = io('https://citydriver-multiplayer.onrender.com');
+    const otherPlayers = new Map();
+
+socket.on('players:current', (players) => {
+  console.log('Online players:', players);
+});
+
+socket.on('player:joined', (player) => {
+  console.log('New player joined:', player.id);
+});
+
+socket.on('player:moved', (player) => {
+  console.log('Player moved:', player.id, player.x, player.z);
+});
+
+socket.on('player:left', (id) => {
+  console.log('Player left:', id);
+});
 
 socket.on('connect', () => {
   console.log('Connected to multiplayer:', socket.id);
