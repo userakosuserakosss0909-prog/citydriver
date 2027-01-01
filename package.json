@@ -5,6 +5,7 @@
   "type": "module",
   "main": "electron/main.js",
   "scripts": {
+    "start": "node server.js",
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
